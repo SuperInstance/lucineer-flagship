@@ -1,5 +1,5 @@
 {
-  "name": "cocapn-vessel",
+  "name": "@superinstance/cocapn-vessel",
   "version": "0.1.0",
   "description": "A git-native repo-agent vessel",
   "main": "index.js",
@@ -17,7 +17,12 @@
     "jest": "^29.7.0",
     "nodemon": "^3.0.1"
   },
-  "keywords": ["git", "agent", "vessel", "cocapn"],
+  "keywords": [
+    "git",
+    "agent",
+    "vessel",
+    "cocapn"
+  ],
   "author": "Superinstance & Lucineer",
   "license": "MIT"
 }
