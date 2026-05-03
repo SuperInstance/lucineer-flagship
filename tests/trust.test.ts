@@ -37,10 +37,11 @@ describe('TrustEngine', () => {
     it('should not change trust for neutral events', () => {
       const e1: TrustEvent = { entityId: 'agent-1', type: 'positive', magnitude: 0.3, timestamp: Date.now() };
       engine.recordEvent(e1);
+      const afterPositive = engine.getTrustState('agent-1')!.currentTrust;
       const e2: TrustEvent = { entityId: 'agent-1', type: 'neutral', magnitude: 0, timestamp: Date.now() };
-      const state = engine.recordEvent(e2);
-      // neutral has no impact
-      expect(state.currentTrust).toBeLessThan(0.65); // roughly
+      engine.recordEvent(e2);
+      const afterNeutral = engine.getTrustState('agent-1')!.currentTrust;
+      expect(afterNeutral).toBe(afterPositive); // neutral has zero impact
     });
 
     it('should apply diminishing returns on positive events', () => {
@@ -106,9 +107,10 @@ describe('TrustEngine', () => {
       engine.recordEvent(event);
       const fresh = engine.computeTrust('agent-1', Date.now());
 
-      // Simulate 1 day passing
-      const oneDayAgo = Date.now() - 86400000;
-      const afterDay = engine.computeTrust('agent-1', oneDayAgo + 86400000);
+      // Compute trust as if 1 day had passed since last update
+      const oneDayMs = 86400000;
+      const futureTime = Date.now() + oneDayMs;
+      const afterDay = engine.computeTrust('agent-1', futureTime);
 
       expect(afterDay).toBeLessThan(fresh);
     });
