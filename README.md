@@ -23,8 +23,12 @@ Capitaine serves as the **announcement point** for the Lucineer fleet — the ze
 ## ⚓ Current Status
 
 **Vessel:** Capitaine Mark II (Flagship)  
-**Home port:** github.com/Lucineer/capitaine  
-**Domain:** capitaine.ai  
+**Home port:** github.com/Lucineer/capitaine — this repo is a SuperInstance-side
+mirror, renamed to `lucineer-flagship` on 2026-07-07 to resolve a naming
+collision with an unrelated maritime crew-mate product elsewhere in this
+account that also uses the name "capitaine."  
+**Domain:** none currently — `capitaine.ai` is in use by the unrelated maritime
+product mentioned above; this repo has no claim on it.  
 **Superinstance & Lucineer (DiGennaro et al.) — 2026-04-04**
 
 **Now:** Restoring the **Hydration Layer** — the core function that allows Capitaine to read, parse, and act on its own state. This is Phase 1 of a unified implementation epic (see [#56](https://github.com/Lucineer/capitaine/issues/56)).
