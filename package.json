@@ -15,9 +15,16 @@
   },
   "devDependencies": {
     "jest": "^29.7.0",
-    "nodemon": "^3.0.1"
+    "nodemon": "^3.0.1",
+    "ts-jest": "^29.4.12",
+    "typescript": "^6.0.3"
   },
-  "keywords": ["git", "agent", "vessel", "cocapn"],
+  "keywords": [
+    "git",
+    "agent",
+    "vessel",
+    "cocapn"
+  ],
   "author": "Superinstance & Lucineer",
   "license": "MIT"
 }
