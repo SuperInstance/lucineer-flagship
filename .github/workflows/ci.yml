@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main, master]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -17,3 +20,24 @@ jobs:
           cache: 'npm'
       - run: npm ci || npm install
       - run: npx jest --passWithNoTests
+
+  # This is the job that would have caught 0.1.3 shipping a 142-file tarball
+  # whose "main" pointed at an index.js that did not exist. It is a separate,
+  # strict job on purpose: the job above ends in "npx jest --passWithNoTests",
+  # which passes whether or not there are tests.
+  publish-guard:
+    name: Publish guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # The guard needs no dependencies: it packs the package and reads the
+      # tarball. It deliberately does not run the jest suite, so that a
+      # packaging failure is never masked by, or blamed on, the unit tests.
+
+      - name: Guard the published tarball
+        run: npm run test:publish

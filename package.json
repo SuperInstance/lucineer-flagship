@@ -1,12 +1,11 @@
 {
-  "name": "cocapn-vessel",
-  "version": "0.1.0",
+  "name": "@superinstance/cocapn-vessel",
+  "version": "0.1.4",
   "description": "A git-native repo-agent vessel",
-  "main": "index.js",
+  "main": "src/hydration/core.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
-    "test": "jest"
+    "test": "jest",
+    "test:publish": "node --test test/publish.test.mjs"
   },
   "dependencies": {
     "express": "^4.18.2",
@@ -26,5 +25,13 @@
     "cocapn"
   ],
   "author": "Superinstance & Lucineer",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuperInstance/lumineer-flagship.git"
+  },
+  "homepage": "https://github.com/SuperInstance/lumineer-flagship",
+  "bugs": {
+    "url": "https://github.com/SuperInstance/lumineer-flagship/issues"
+  }
 }
